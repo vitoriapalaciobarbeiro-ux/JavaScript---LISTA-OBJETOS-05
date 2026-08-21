@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+    var objeto = {
+        agua: 200,
+        cafe: 20,
+        copos: 2,
+        reporAgua(){
+            this.agua += 100
+            alert("Água adicionada!")
+
+        },
+        reporCafe(){
+            this.cafe += 5
+            alert("Café adicionado!")
+        },
+        adicionarCopos(){
+            this.copos += 1
+            alert("Copos adicionados!")
+        },
+        prepararCafe(){
+            if(this.agua >= 200 && this.cafe >= 20 && this.copos >= 1){
+                this.agua -= 200
+                this.cafe -= 20
+                this.copos -= 1
+                alert("Café está sendo preparado! ")
+            }
+            else{
+                alert("Café não está sendo preparado, pois faltam ingredientes.")
+            }
+        },
+        ingredientesDisponiveis(){
+              alert("Quantidade de água: " + this.agua)
+              alert("Quantidade de café: " + this.cafe)
+              alert("Quantidade de copos: " + this.copos)
+            }
+        }
+    
+
+
+    objeto.reporAgua()
+    objeto.reporAgua()
+    objeto.reporCafe()
+    objeto.reporCafe()
+    objeto.reporCafe()
+    objeto.adicionarCopos()
+    objeto.prepararCafe()
+    objeto.prepararCafe()
+    objeto.prepararCafe()
+    objeto.prepararCafe()
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

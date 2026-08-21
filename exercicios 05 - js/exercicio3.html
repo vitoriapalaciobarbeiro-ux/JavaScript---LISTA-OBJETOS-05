@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        var contato = {
+            contatos: [],
+            favoritos: [],
+
+        cadastrarContato() {
+            var nome_tutor = prompt("Digite um nome: ")
+            var tel = Number(prompt("Digite seu telefone: "))
+            var email = prompt("Digite o email: ")
+            var favorito = prompt("Sim ou Não")
+
+            var novoContato = {
+                nome_tutor: nome_tutor,
+                tel: tel,
+                email: email,
+                favorito: false
+            }
+
+        if (favorito == "Sim") {
+            novoContato.favorito = true
+            this.favoritos.push(novoContato)
+        }
+
+        this.contatos.push(novoContato)
+
+        alert("Contato cadastrado!")
+    },
+        contatoNome(){
+                nome = prompt("Qual o nome que deseja procurar? ")
+                var item = 0
+                for(var num of this.contatos){
+                    if(num.nome_tutor == nome){
+                        item = num
+                    }
+                }
+
+                if (item != 0) {
+                    alert("Nome: " + item.nome_tutor +
+                    "\nTelefone: " + item.tel +
+                    "\nEmail: " + item.email +
+                    "\nFavorito: " + item.favorito)
+                } else {
+                    alert("Não encontrado")
+                }
+
+            },
+            alterarTelefone(){
+                valor = prompt("Qual contato você deseja procurar? ")
+                for(var num of this.contatos){
+                    if(num.nome_tutor == valor){
+                       new_tel= Number(prompt("Digite seu telefone: "))
+                       num.tel = new_tel
+                    }
+                    else{
+                        alert("Contato não encontrado! ")
+                    }
+                }
+                    var novoContato = {
+                        nome: nome_tutor,
+                        tel: new_tel,
+                        email: email,
+                        favorito: false
+                    }
+                    if(favorito = "Sim" ){
+                        novoContato.favorito = true
+                    }
+                    alert("Nome: " + num.nome_tutor +
+                    "\nTelefone: " + num.tel +
+                    "\nEmail: " + num.email +
+                    "\nFavorito: " + num.favorito)
+                },
+            marcarDesmarcar(){
+                valor = prompt("Deseja marcar ou desmarcar? ")
+                mudar = prompt("Qual nome deseja alterar? ")
+                if(valor == "Desmarcar"){
+                    for(var num of this.contatos){
+                        if(valor == mudar){
+                            num.favorito = false
+                        }
+                    }
+                }
+                else if(valor == "Marcar"){
+                    for(var num of this.contatos){
+                        if(valor == "Marcar"){
+                            num.favorito= true
+                        }
+                    }
+                }
+                alert("Nome: " + num.nome_tutor +
+                    "\nTelefone: " + num.tel +
+                    "\nEmail: " + num.email +
+                    "\nFavorito: " + num.favorito)
+            },
+            removerContato(){
+                for(var num of this.contatos){
+                    this.contatos.pop(num)
+                }
+                alert("Contato removido! ")
+            },
+            contatosPreferidos(){
+                for(var num of this.favoritos){
+                    alert("Contato favorito: " + num)
+                }
+            }
+        }
+        contato.cadastrarContato()
+        contato.cadastrarContato()
+        contato.contatoNome()
+        contato.contatoNome()
+        contato.marcarDesmarcar()
+        contato.alterarTelefone()
+        contato.marcarDesmarcar()
+        contato.contatosPreferidos()
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

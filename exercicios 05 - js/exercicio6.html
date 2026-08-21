@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script>
+    var objeto = {
+      placas: [],
+      vagas_livres: 20,
+      entrada_veiculo() {
+        if (this.vagas_livres == 0) {
+          alert("O estacionamento está lotado!")
+          return
+        }
+
+        var placa = prompt("Digite a placa: ")
+        var modelo = prompt("Digite o modelo: ")
+        var horario = prompt("Digite o horário de entrada: ")
+
+        for (var num of this.placas) {
+          if (num.Placa == placa) {
+            alert("Essa placa já está no estacionamento!")
+            return
+          }
+        }
+
+        var novoVeiculo = {
+          Placa: placa,
+          Modelo: modelo,
+          Horario_de_Entrada: horario
+        }
+
+        this.placas.push(novoVeiculo)
+        this.vagas_livres -= 1
+
+        alert("Veículo cadastrado!")
+      },
+
+      registrarSaida() {
+        var placa = prompt("Qual a placa do carro? ")
+
+        var encontrado = false
+        var veiculo
+
+        for (var num of this.placas) {
+          if (num.Placa == placa) {
+            encontrado = true
+            veiculo = num
+          }
+        }
+
+        if (encontrado == false) {
+          alert("Veículo não encontrado!")
+          return
+        }
+
+        var valor = this.valorpagarsaida(veiculo)
+
+        var novaLista = []
+
+        for (var num of this.placas) {
+          if (num.Placa != placa) {
+            novaLista.push(num)
+          }
+        }
+
+        this.placas = novaLista
+        this.vagas_livres += 1
+
+        alert("Valor a pagar: R$ " + valor)
+      },
+
+      placa_estacionamento() {
+        var placa = prompt("Qual a placa do carro? ")
+
+        var encontrado = false
+
+        for (var num of this.placas) {
+          if (num.Placa == placa) {
+            encontrado = true
+          }
+        }
+
+        if (encontrado == true) {
+          alert("A placa está no estacionamento!")
+        } else {
+          alert("A placa não está no estacionamento!")
+        }
+      },
+
+      vagaslivres() {
+        alert("Há " + this.vagas_livres + " vagas livres no estacionamento.")
+      },
+
+      valorpagarsaida(veiculo) {
+        var entrada = Number(veiculo.Horario_de_Entrada)
+        var saida = Number(prompt("Digite o horário de saída: "))
+
+        var horas = saida - entrada
+
+        if (horas <= 0) {
+          horas = 1
+        }
+
+        var valor = horas * 8
+
+        return valor
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+</body>
+
+</html>

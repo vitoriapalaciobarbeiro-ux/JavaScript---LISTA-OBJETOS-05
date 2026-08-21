@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+
+        var contato = {
+            turma: 30,
+            nome_da_turma: "Turma do T.I",
+            quantidade_total_de_aulas: 30,
+            estudantes: [],
+            cadastrarEstudante() {
+                nome = prompt(" Qual o nome do estudante? ")
+                presenca = Number(prompt("Qual a quantidade de presença? "))
+                faltas = Number(prompt("Quantas faltas tiveram? "))
+
+                var novoEstudante = {
+                    Nome: nome,
+                    Quantidade_de_presenças: presenca,
+                    Quantidade_de_faltas: faltas
+                }
+
+                this.estudantes.push(novoEstudante)
+                alert("Estudante Cadastrado!" +
+                    "Nome: " + novoEstudante.Nome
+                    + "\nPresença: " + novoEstudante.Quantidade_de_presenças +
+                    "\nFaltas " + novoEstudante.Quantidade_de_faltas
+                )
+            },
+            registrarPresenca() {
+                estudant = prompt("Qual nome você deseja adicionar? ")
+                for (num of this.estudantes)
+                    if ((num.Quantidade_de_presenças + num.Quantidade_de_faltas) < this.quantidade_total_de_aulas && nome == estudant) {
+                        num.Quantidade_de_presenças += 1
+                    }
+                alert("Estudante Cadastrado!" +
+                    "\nNome: " + num.Nome
+                    + "\nPresença: " + num.Quantidade_de_presenças +
+                    "\nFaltas " + num.Quantidade_de_faltas
+                )
+
+            },
+            registrarFalta() {
+                estudant = prompt("Qual nome você deseja adicionar? ")
+                if ((presenca + faltas) < this.quantidade_total_de_aulas && nome == estudant) {
+                    num.Quantidade_de_faltas += 1
+                }
+                alert("Estudante Cadastrado!" +
+                    "\nNome: " + num.Nome
+                    + "\nPresença: " + num.Quantidade_de_presenças +
+                    "\nFaltas " + num.Quantidade_de_faltas
+                )
+            },
+            calcularFrequencia() {
+                estudant = prompt("Qual estudante você deseja calcular a frequência? ")
+                for (var num of this.estudantes) {
+                    if (num.Nome == estudant) {
+                        calculo = (num.Quantidade_de_presenças * 100) / this.quantidade_total_de_aulas
+                    }
+                }
+                alert("O cálculo da frequência é igual: " + calculo + "%")
+
+            },
+            exibirEstudantes() {
+                for (num of this.estudantes) {
+                    alert("Estudante: " + "\nNome: " + num.Nome +
+                        "\nPresença: " + num.Quantidade_de_presenças +
+                        "\nFaltas: " + num.Quantidade_de_faltas
+                    )
+                }
+            }
+        }
+        contato.cadastrarEstudante()
+        contato.registrarPresenca()
+        contato.registrarFalta()
+        contato.calcularFrequencia()
+        contato.exibirEstudantes()
+
+    </script>
+</head>
+
+<body>
+
+</body>
+
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        var objeto = {
+    notas: [],
+    soma: 0,
+
+    registarAvaliacao() {
+        var nota = Number(prompt("Qual a nota? "));
+
+        this.notas.push(nota);
+        this.soma += nota;
+    },
+
+    contarNotas() {
+        var qnt_notas = 0;
+        var valor = Number(prompt("Qual valor você deseja procurar? "));
+
+        for (var num of this.notas) {
+            if (valor == num) {
+                qnt_notas += 1;
+            }
+        }
+
+        alert("Há " + qnt_notas + " notas " + valor);
+    },
+
+    calcularMedia() {
+        var media = this.soma / this.notas.length;
+
+        alert("A média de notas é de: " + media);
+    },
+
+    porcentagemPositiva() {
+        var positiva = 0;
+
+        for (var num of this.notas) {
+            if (num >= 4 && num <= 5) {
+                positiva += 1;
+            }
+        }
+
+        var porcentagem = positiva * 100 / this.notas.length;
+
+        alert("A porcentagem de notas boas é de: " + porcentagem + "%");
+    },
+
+    nota_mais_escolhida() {
+        var numeroMaisRepetido = 0;
+        var maiorQuantidade = 0;
+
+        for (var numero of this.notas) {
+            var quantidade = 0;
+
+            for (var outro of this.notas) {
+                if (numero == outro) {
+                    quantidade += 1;
+                }
+            }
+
+            if (quantidade > maiorQuantidade) {
+                maiorQuantidade = quantidade;
+                numeroMaisRepetido = numero;
+            }
+        }
+
+        alert(
+            "O número que mais se repetiu foi o " +
+            numeroMaisRepetido +
+            " que se repetiu " +
+            maiorQuantidade +
+            " vezes."
+        )
+    }
+}
+
+
+        objeto.registarAvaliacao()
+        objeto.registarAvaliacao()
+        objeto.registarAvaliacao()
+        objeto.contarNotas()
+        objeto.porcentagemPositiva()
+        objeto.nota_mais_escolhida()
+        objeto.calcularMedia()
+    </script>
+</head>
+
+<body>
+
+</body>
+
+</html>

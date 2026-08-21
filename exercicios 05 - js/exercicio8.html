@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+       var objeto = {
+    equipamentos: [],
+    cadastrarEquipamento() {
+        var codigo = Number(prompt("Digite o código do equipamento: "));
+        var nome = prompt("Qual o nome do equipamento? ");
+        var situacao = prompt("Digite a situação do equipamento: ");
+
+        var novoEquipamento = {
+            codigo: codigo,
+            nome: nome,
+            situacao: situacao
+        }
+        this.equipamentos.push(novoEquipamento);
+
+        alert("Equipamento cadastrado!");
+    },
+
+    fazerEmprestimo() {
+        var codigo = Number(prompt("Digite o código: "))
+        var nome = prompt("Digite o nome da pessoa: ")
+        var data = prompt("Digite a data de retirada: ")
+
+        for (var num of this.equipamentos) {
+            if (num.codigo == codigo) {
+
+                if (num.situacao == "Disponível") {
+                    num.situacao = "Emprestado"
+                    num.nome = nome
+                    num.data = data
+
+                    alert("Empréstimo realizado!")
+                    return
+                } else {
+                    alert("Esse equipamento não está disponível!")
+                    return
+                }
+            }
+        }
+
+        alert("Equipamento não encontrado!")
+    },
+
+    registrarDevolucao() {
+        var codigo = Number(prompt("Digite o código: "))
+
+        for (var num of this.equipamentos) {
+            if (num.codigo == codigo) {
+
+                num.situacao = "Disponível"
+                num.nome = ""
+                num.data = ""
+
+                alert("Equipamento devolvido!")
+                return
+            }
+        }
+
+        alert("Equipamento não encontrado!")
+    },
+
+    equipamentosDisponiveis() {
+        var quantidade = 0
+
+        for (var num of this.equipamentos) {
+            if (num.situacao == "Disponível") {
+                quantidade += 1
+            }
+        }
+
+        alert("Há " + quantidade + " equipamentos disponíveis.")
+    },
+
+    emprestimosNaodevolvidos() {
+        var quantidade = 0;
+
+        for (var num of this.equipamentos) {
+            if (num.situacao == "Emprestado") {
+                quantidade += 1;
+            }
+        }
+
+        alert("Há " + quantidade + " equipamentos emprestados.")
+    }
+}
+objeto.cadastrarEquipamento()
+objeto.cadastrarEquipamento()
+objeto.cadastrarEquipamento()
+objeto.equipamentosDisponiveis()
+objeto.fazerEmprestimo()
+objeto.registrarDevolucao()
+objeto.emprestimosNaodevolvidos()
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

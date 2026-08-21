@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+     var objeto = {
+        temperatura: [],
+        cadastro_de_temperaturas(){
+        var temp_atual = Number(prompt("Digite a temperatura atual: "))
+            if(temp_atual > -50 && temp_atual <= 60){
+                this.temperatura.push(temp_atual)
+            }
+            else{
+                alert("Somente números entre -50 e 60")
+            }
+        },
+        listatemperatura(){
+            for(temp of this.temperatura){
+                alert(objeto.temperatura)}},
+            
+        maior(){
+            var maior = -Infinity
+            for(num of objeto.temperatura){
+                if(num > maior){
+                    maior = num
+                }
+            }
+            alert("O maior número é: " + maior)
+        }, 
+        menor(){
+            var menor = Infinity
+            for(var num of objeto.temperatura){
+                if(num < menor){
+                    menor = num
+                }
+            }
+            alert("O menor número é: " + menor)
+        },
+        calculo_media(){
+            var soma = 0
+            for(var temp of this.temperatura){
+                soma += temp
+            }
+            alert("A soma é: " + soma)
+            this.acima_Media(soma)
+        },
+        acima_Media(soma){
+          var media = soma / this.temperatura.length
+          alert("A media é: " + media)
+
+          var acima = []
+
+          for(var temp of this.temperatura){
+            if(temp > media){
+                acima.push(temp)
+            }
+          }
+          alert("Acima da média: " + acima)
+        } 
+    }
+
+    objeto.cadastro_de_temperaturas()
+    objeto.cadastro_de_temperaturas()
+    objeto.cadastro_de_temperaturas()
+    objeto.listatemperatura()
+    objeto.maior()
+    objeto.menor()
+    objeto.calculo_media()
+
+
+
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

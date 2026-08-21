@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+     var jogo= {
+        numero_secreto: 10,
+        tentativas: 10,
+        tentativas_realizadas: 1,
+        numeros_digitados: [],
+        situacao: "Venceu",
+        sortear_num(){
+        var numero = Math.floor(Math.random() * 100) + 1
+        if(tentativas >= 1 ){}
+        if(numero == this.numero_secreto){
+         alert("Você acertou o número")
+        }
+        else{
+            alert("Você errou!")
+            this.numeros_digitados.push(numero)
+            tentativas -= 1
+        }
+    },
+    receber_tentativa(){
+        num = Number(prompt("Qual valor você deseja inserir?"))
+        if(num == numero_secreto){
+            alert("Você acertou!")
+        }
+        else{
+            alert("Você errou!")
+            tentativas -= 1
+            this.numeros_digitados.push(numero)
+        }
+    },
+       maior_menor(){
+        num = Number(prompt("Qual valor você deseja inserir?"))
+        if(num > numero_secreto){
+            alert("O número digitado é maior que o número secreto.")
+            tentativas -= 1
+            this.numeros_digitados.push(numero)
+        }
+        else if(num < numero_secreto){
+            alert("O número digitado é menor que o número secreto.")
+            tentativas -= 1
+            this.numeros_digitados.push(numero)
+        }
+        else{
+            alert("Você acertou!")
+        }
+       },
+       impedir_repetidos(){
+        valor = Number(promopt("Digite um valor: "))
+        for(num of this.numeros_digitados){
+            if(valor == num){
+                alert("Você não pode repetir números!")
+            }
+            else{
+                alert("Número adicionado!")
+                tentativas -= 1
+                this.numeros_digitados.push(valor)
+            }
+        }
+       },
+       venceu_perdeu(){
+        num = Number(prompt("Qual valor você deseja inserir?"))
+        if(num == numero_secreto){
+           alert("Você ACERTOU!")
+        }
+        else{
+            alert("Você ERROU!")
+            tentativas -= 1
+        }
+       },
+       reiniciar(){
+           this.tentativas_realizadas = 0
+           this.numeros_digitados = []
+
+       }
+}
+
+       
+
+
+
+
+
+
+
+
+     
+
+
+
+
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

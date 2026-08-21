@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        var objeto = {
+            equipes: [],
+
+            cadastrarEquipe() {
+                var nome = prompt("Digite o nome da equipe: ")
+
+                var novaEquipe = {
+                    nome: nome,
+                    pontos: 0,
+                    vitorias: 0,
+                    empates: 0,
+                    derrotas: 0,
+                    gols_marcados: 0,
+                    gols_sofridos: 0,
+                    saldo: 0
+                }
+
+                this.equipes.push(novaEquipe)
+
+                alert("Equipe cadastrada!")
+            },
+
+            registrarPartida() {
+                var nome1 = prompt("Digite o nome da primeira equipe: ")
+                var nome2 = prompt("Digite o nome da segunda equipe: ")
+
+                if (nome1 == nome2) {
+                    alert("Uma equipe não pode jogar contra ela mesma!")
+                    return
+                }
+
+                var equipe1
+                var equipe2
+
+                for (var equipe of this.equipes) {
+                    if (equipe.nome == nome1) {
+                        equipe1 = equipe
+                    }
+
+                    if (equipe.nome == nome2) {
+                        equipe2 = equipe
+                    }
+                }
+
+                if (equipe1 == undefined || equipe2 == undefined) {
+                    alert("Uma das equipes não foi encontrada!")
+                    return
+                }
+
+                var gols1 = Number(prompt("Quantos gols " + nome1 + " marcou? "))
+                var gols2 = Number(prompt("Quantos gols " + nome2 + " marcou? "))
+
+                equipe1.gols_marcados += gols1
+                equipe1.gols_sofridos += gols2
+
+                equipe2.gols_marcados += gols2
+                equipe2.gols_sofridos += gols1
+
+                if (gols1 > gols2) {
+                    equipe1.vitorias += 1
+                    equipe1.pontos += 3
+                    equipe2.derrotas += 1
+                }
+
+                else if (gols2 > gols1) {
+                    equipe2.vitorias += 1
+                    equipe2.pontos += 3
+                    equipe1.derrotas += 1
+                }
+
+                else {
+                    equipe1.empates += 1
+                    equipe2.empates += 1
+
+                    equipe1.pontos += 1
+                    equipe2.pontos += 1
+                }
+
+                alert("Resultado registrado!")
+            },
+
+            saldoGols() {
+                for (var equipe of this.equipes) {
+                    equipe.saldo = equipe.gols_marcados - equipe.gols_sofridos
+                }
+            },
+
+            mostrarClassificacao() {
+                this.saldoGols()
+
+                var texto = "CLASSIFICAÇÃO:\n\n"
+
+                for (var equipe of this.equipes) {
+                    texto += equipe.nome +
+                        " - " + equipe.pontos + " pontos" +
+                        " - Saldo: " + equipe.saldo +
+                        "\n"
+                }
+
+                alert(texto)
+            },
+
+            melhorAtaque() {
+                if (this.equipes.length == 0) {
+                    alert("Nenhuma equipe cadastrada!")
+                    return
+                }
+
+                var melhor = this.equipes[0]
+
+                for (var equipe of this.equipes) {
+                    if (equipe.gols_marcados > melhor.gols_marcados) {
+                        melhor = equipe
+                    }
+                }
+
+                alert(
+                    "Melhor ataque: " +
+                    melhor.nome +
+                    " com " +
+                    melhor.gols_marcados +
+                    " gols."
+                )
+            }
+        }
+        objeto.cadastrarEquipe()
+        objeto.cadastrarEquipe()
+        objeto.cadastrarEquipe()
+        objeto.registrarPartida()
+        objeto.melhorAtaque()
+        objeto.saldoGols()
+        objeto.mostrarClassificacao()
+    </script>
+</head>
+
+<body>
+
+</body>
+
+</html>
